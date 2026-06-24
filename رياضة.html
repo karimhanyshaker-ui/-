@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام اللو فوليوم الاحترافي المطور - HIT Tracker | النسخة الذهبية الفائقة لكريم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#05070c',
+                        darker: '#020306',
+                        brand: '#3b82f6',
+                        accent: '#10b981',
+                        danger: '#ef4444',
+                        gold: '#fbbf24',
+                        purpleBrand: '#8b5cf6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            background-color: #020306; 
+            color: #f1f5f9; 
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(10, 15, 30, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6);
+        }
+        .glow-brand {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
+        }
+        .glow-accent {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+        }
+        .glow-purple {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #020306; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1d4ed8; }
+        
+        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.4; }
+            50% { transform: scale(1.08); opacity: 0.7; }
+            100% { transform: scale(0.95); opacity: 0.4; }
+        }
+        .pulse-active {
+            animation: pulse-ring 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand selection:text-white">
+
+<header class="glass-panel sticky top-0 z-40 shadow-xl border-b border-white/5">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="bg-gradient-to-tr from-brand to-purpleBrand p-2.5 rounded-xl shadow-lg glow-brand">
+                <i class="fa-solid fa-dumbbell text-2xl text-white"></i>
+            </div>
+            <div>
+                <h1 class="text-md md:text-2xl font-black bg-gradient-to-r from-brand via-blue-400 to-accent bg-clip-text text-transparent">نظام اللو فوليوم الاحترافي المطور v5</h1>
+                <p class="text-[10px] md:text-xs text-gray-400 font-bold">النسخة الأسطورية الكاملة لكريم • السمانة والبطن مدمجين بنجاح</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="hidden lg:flex items-center gap-2 text-xs text-gray-300">
+                <span class="bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800/80 font-semibold text-accent flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-shield"></i> الفشل التقني (RPE 9.5)
+                </span>
+                <span class="bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800/80 font-semibold text-gold flex items-center gap-1.5">
+                    <i class="fa-solid fa-weight-scale"></i> حماية مفاصل الـ 100 كجم
+                </span>
+            </div>
+            <button onclick="toggleSettingsModal()" class="bg-slate-900 hover:bg-slate-800 text-gray-300 p-2.5 rounded-xl transition-all border border-slate-800 hover:border-brand/50" title="إعدادات المفتاح (API Key)">
+                <i class="fa-solid fa-gear text-lg"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="container mx-auto px-4 py-6 flex flex-col lg:flex-row gap-6 flex-1">
+    
+    <aside class="w-full lg:w-80 flex flex-col gap-4 shrink-0">
+        <!-- Days Selection -->
+        <div class="glass-panel p-4 rounded-2xl">
+            <h2 class="text-md font-extrabold mb-3 text-gray-200 border-b border-slate-800 pb-2 flex items-center gap-2">
+                <i class="fa-solid fa-calendar-days text-brand"></i> جدول أيامك الأسبوعي المعتمد
+            </h2>
+            <div id="days-nav" class="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-none">
+                <!-- Days buttons generated via JS -->
+            </div>
+        </div>
+        
+        <!-- Interactive Rest Timer Container -->
+        <div class="glass-panel p-4 rounded-2xl border-r-4 border-gold glow-brand">
+            <h3 class="font-extrabold text-gold text-sm mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-hourglass-half"></i> مؤقت الراحة البينية للـ HIT
+            </h3>
+            <p class="text-[11px] text-gray-400 mb-3 leading-relaxed">
+                الـ HIT يتطلب راحة كاملة (2-3 دقائق) لإعادة شحن نظام الـ ATP-PC في العضلة لإنتاج طاقة قصوى في مجموعتك القادمة وتجنب استنزاف جهازك العصبي.
+            </p>
+            <div class="flex flex-col gap-2 bg-slate-950 p-3 rounded-xl border border-slate-900">
+                <div class="text-2xl font-black text-white font-mono text-center animate-pulse" id="rest-timer-display">02:30</div>
+                <div class="grid grid-cols-3 gap-1">
+                    <button onclick="startRestTimer(120)" class="bg-slate-900 hover:bg-brand hover:text-white text-[10px] py-1.5 rounded transition-all font-bold">2 دقيقة</button>
+                    <button onclick="startRestTimer(150)" class="bg-slate-900 hover:bg-brand hover:text-white text-[10px] py-1.5 rounded transition-all font-bold">2.5 دقيقة</button>
+                    <button onclick="startRestTimer(180)" class="bg-slate-900 hover:bg-brand hover:text-white text-[10px] py-1.5 rounded transition-all font-bold">3 دقيقة</button>
+                </div>
+                <button onclick="stopRestTimer()" class="w-full bg-danger/20 hover:bg-danger text-danger hover:text-white text-xs py-1.5 rounded-lg transition-all font-bold flex items-center justify-center gap-1">
+                    <i class="fa-solid fa-stop-circle"></i> إيقاف مؤقت الراحة
+                </button>
+            </div>
+        </div>
+
+        <!-- Coach Tips for Study/Life Balance -->
+        <div class="glass-panel p-4 rounded-2xl border-r-4 border-brand">
+            <h3 class="font-extrabold text-brand text-sm mb-1.5"><i class="fa-solid fa-lightbulb"></i> ميثاق كوتش الفئة الأولى:</h3>
+            <p class="text-xs text-gray-300 leading-relaxed">
+                يا كيمو يا وحش، الـ HIT أسلوب حياة للأذكياء! 15 دقيقة فقط في اليوم هي تفعيل للبناء العضلي ومحفز خارق للدورة الدموية والتركيز للمذاكرة. مفيش أي تضييع وقت ولا تعب مستمر يخليك تكسل عن كتبك. الرياضة والتفوق العقلي بيكملوا بعض!
+            </p>
+        </div>
+    </aside>
+
+    <section class="flex-1 flex flex-col gap-6">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            
+            <!-- Dynamic Warm-up Widget -->
+            <div class="glass-panel p-4 rounded-2xl border border-blue-500/10 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="bg-blue-500/10 text-brand text-xs font-black px-2.5 py-1 rounded-md flex items-center gap-1.5">
+                            <i class="fa-solid fa-fire-burner"></i> خطوة 1: بروتوكول الإحماء
+                        </span>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                        مفاصلك وأوتارك تحمل 100 كجم! تحفيز السائل الزلالي في المفاصل يحميك من الإصابات تماماً.
+                    </p>
+                </div>
+                <button onclick="showWarmupGuide()" class="w-full bg-slate-900 hover:bg-slate-800 text-gray-300 text-xs font-bold py-2.5 px-3 rounded-xl transition-all border border-slate-800 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-play text-brand"></i> خطة تسخين المفاصل
+                </button>
+            </div>
+
+            <!-- Hip Opening (Yogi Stretch Widget) -->
+            <div class="glass-panel p-4 rounded-2xl border border-emerald-500/10 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="bg-emerald-500/10 text-accent text-xs font-black px-2.5 py-1 rounded-md flex items-center gap-1.5">
+                            <i class="fa-solid fa-child-reaching"></i> خطوة 3: فتح الحوض الاستشفائي
+                        </span>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                        5 دقائق لفتح الحوض وفك الضغط عن الفقرات القطنية وأسفل الظهر بسبب الجلوس الطويل للمذاكرة.
+                    </p>
+                </div>
+                <button onclick="showHipOpeningGuide()" class="w-full bg-emerald-950/30 hover:bg-accent hover:text-white text-accent text-xs font-bold py-2.5 px-3 rounded-xl transition-all border border-accent/20 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left"></i> بدء مؤقت فتح الحوض التفاعلي
+                </button>
+            </div>
+
+            <!-- Scientific Volume Audit Widget -->
+            <div class="glass-panel p-4 rounded-2xl border border-purpleBrand/10 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="bg-purpleBrand/10 text-purple-400 text-xs font-black px-2.5 py-1 rounded-md flex items-center gap-1.5">
+                            <i class="fa-solid fa-square-poll-vertical"></i> التحليل العلمي للمجموعات
+                        </span>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                        اكتشف لماذا 4 أيام أسبوعياً من التدريب بنظام مجموعة واحدة فعالة هي النسبة المثالية علمياً لجسدك ومذاكرتك.
+                    </p>
+                </div>
+                <button onclick="showScientificAudit()" class="w-full bg-purple-950/30 hover:bg-purpleBrand hover:text-white text-purple-300 text-xs font-bold py-2.5 px-3 rounded-xl transition-all border border-purpleBrand/20 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-graduation-cap"></i> عرض التحليل التشريحي للمجموعات
+                </button>
+            </div>
+            
+        </div>
+
+        <!-- Workouts & Exercises Tracking Board -->
+        <div class="glass-panel rounded-2xl p-4 md:p-6 flex-1 flex flex-col fade-in relative">
+            
+            <!-- Day Information & Targets Header -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-slate-800 pb-5">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 id="current-day-title" class="text-2xl font-black text-white">السبت</h2>
+                        <span id="current-day-badge" class="bg-brand/10 text-brand text-xs font-bold px-2.5 py-1 rounded-full border border-brand/20">يوم مقاومة</span>
+                    </div>
+                    <p id="current-day-type" class="text-sm text-gray-400 mt-1">تمرين مقاومة شدة عالية (HIT) + 10 دقائق كارديو متوسط الشدة + 5 دقائق فتح حوض</p>
+                </div>
+                
+                <!-- Cardio State Widget -->
+                <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-800/60 w-full md:w-auto">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-accent/20 p-2.5 rounded-xl">
+                            <i class="fa-solid fa-heart-circle-bolt text-accent text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-300">مطلوب الكارديو:</h4>
+                            <p id="cardio-target" class="text-[11px] text-gray-400 font-bold">10 دقائق كارديو متوسط الشدة (بعد المقاومة)</p>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-center gap-2 bg-slate-950 p-2 rounded-lg border border-slate-900">
+                        <input type="checkbox" id="cardio-done" onchange="autoSaveProgress()" class="w-4 h-4 accent-accent rounded cursor-pointer">
+                        <label for="cardio-done" class="text-xs font-bold cursor-pointer hover:text-white transition-all">تم إنجاز الكارديو بنجاح</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chronological Timeline Widget -->
+            <div id="timeline-card" class="bg-gradient-to-l from-slate-950 to-slate-900 border border-slate-800 rounded-2xl p-4 mb-6 transition-all">
+                <h3 class="text-xs font-black text-gray-300 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-route text-brand"></i> المخطط الزمني والترتيب الدقيق لخطوات اليوم بالثانية:
+                </h3>
+                <div id="timeline-steps" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <!-- Steps injected via JS -->
+                </div>
+            </div>
+
+            <!-- Exercises Table container -->
+            <div id="workout-container" class="flex-1 overflow-x-auto min-h-[300px]">
+                <!-- Table loaded dynamically via Javascript -->
+            </div>
+
+            <!-- Global Action Controls -->
+            <div class="mt-6 flex flex-col sm:flex-row justify-end gap-3 pt-5 border-t border-slate-800">
+                <button onclick="analyzeSessionAI()" class="bg-purpleBrand hover:bg-purple-600 text-white px-5 py-3 sm:py-2.5 rounded-xl font-extrabold transition-all shadow-lg shadow-purple-900/20 flex items-center justify-center gap-2 border border-purple-500/30">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> تحليل الأداء بالذكاء الاصطناعي (AI)
+                </button>
+                <button onclick="saveSession()" class="bg-brand hover:bg-blue-600 text-white px-5 py-3 sm:py-2.5 rounded-xl font-extrabold transition-all shadow-lg shadow-brand/20 flex items-center justify-center gap-2 border border-blue-400/20">
+                    <i class="fa-solid fa-floppy-disk"></i> حفظ وإغلاق أداء اليوم
+                </button>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<!-- Floating Coach Assistant Button -->
+<button onclick="toggleAIChat()" class="fixed bottom-6 right-6 w-14 h-14 bg-purpleBrand hover:bg-purple-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl shadow-purple-600/40 hover:scale-105 active:scale-95 transition-all z-30">
+    <i class="fa-solid fa-robot"></i>
+</button>
+
+<!-- API Key Configuration Modal -->
+<div id="settings-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex justify-center items-center opacity-0 transition-opacity duration-300">
+    <div class="bg-slate-950 border border-slate-900 w-full max-w-md rounded-2xl shadow-2xl p-6 m-4 fade-in">
+        <div class="flex justify-between items-center mb-4 border-b border-slate-900 pb-3">
+            <h3 class="font-extrabold text-white text-lg"><i class="fa-solid fa-gear text-brand mr-2"></i> إعدادات كوتش الذكاء الاصطناعي</h3>
+            <button onclick="toggleSettingsModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-300 text-xs font-bold mb-2">مفتاح الذكاء الاصطناعي الخاص بك (Gemini API Key)</label>
+            <input type="password" id="api-key-input" placeholder="ألصق مفتاح Gemini هنا..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white text-left text-sm focus:outline-none focus:border-brand transition-all font-mono" dir="ltr">
+            <p class="text-[10px] text-gray-400 mt-2.5 leading-relaxed"><i class="fa-solid fa-circle-info text-brand"></i> يتم تخزين المفتاح محلياً في متصفحك الشخصي فقط (Local Storage) لأقصى درجات الأمان وحماية الخصوصية.</p>
+        </div>
+        
+        <button onclick="saveApiKey()" class="w-full bg-brand hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-xl transition-all flex justify-center items-center gap-2">
+            <i class="fa-solid fa-check"></i> حفظ ومزامنة البيانات
+        </button>
+    </div>
+</div>
+
+<!-- Detailed Warm-up Guide Modal -->
+<div id="warmup-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex justify-center items-center opacity-0 transition-opacity duration-300">
+    <div class="bg-slate-950 border border-slate-900 w-full max-w-lg rounded-2xl shadow-2xl p-6 m-4 max-h-[85vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-4 border-b border-slate-900 pb-3">
+            <h3 class="font-black text-white text-md flex items-center gap-2"><i class="fa-solid fa-fire-burner text-brand"></i> بروتوكول الإحماء العلمي الآمن للـ HIT</h3>
+            <button onclick="closeWarmupGuide()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+        </div>
+        
+        <div class="space-y-4 text-xs text-gray-300 leading-relaxed">
+            <div class="bg-blue-950/20 p-3 rounded-xl border border-blue-500/10">
+                <span class="font-extrabold text-brand block mb-1">الهدف العلمي للإحماء في الـ Low Volume:</span>
+                المقاومة بوزن جسمك (100 كجم) عالية جداً على المفاصل والأوتار الباردة. الإحماء لا يهدف لبناء العضل بل يرفع حرارة العضلات ويفعل الجهاز العصبي التجنيدي للوحدات الحركية ويفرز السائل الزلالي في الركبة والكتف والمرفق لتزييتها، دون إفراز حمض اللاكتيك الذي قد يقلل من شدة مجموعتك الأساسية.
+            </div>
+            
+            <div class="space-y-3">
+                <div class="p-3 bg-slate-900/50 rounded-xl border border-slate-800">
+                    <span class="font-bold text-white block mb-1">1. الحركات الديناميكية الدائرية للمفاصل (دقيقتين):</span>
+                    <ul class="list-disc list-inside space-y-1 text-gray-400">
+                        <li>دوران الذراعين للأمام وللخلف (15 عدة لكل اتجاه) لتسخين مفصل الروتاتور كاف (Rotator Cuff).</li>
+                        <li>دوران الرقبة والخصر برفق لفك تشنجات المذاكرة والجلوس الطويل.</li>
+                        <li>دوائر الركبة ومفصل الفخذ برفق لتحفيز سائل الركبة الزلالي.</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-slate-900/50 rounded-xl border border-slate-800">
+                    <span class="font-bold text-white block mb-1">2. المجموعة المغذية للجهاز العصبي (Feeder Set):</span>
+                    <p class="text-gray-400">
+                        قبل التمرين الأساسي، العب مجموعة واحدة بـ **50% من شدة تعبك**. مثلاً لو ستلعب ضغط عادي، العب مجموعة إحماء واحدة بـ 5 إلى 6 عدات مريحة وبطيئة جداً لتجربة زاوية الحركة وإيصال الدم للمنطقة المستهدفة.
+                    </p>
+                </div>
+                <div class="p-3 bg-slate-900/50 rounded-xl border border-slate-800">
+                    <span class="font-bold text-white block mb-1">3. الراحة التامة بعد الإحماء (60 ثانية):</span>
+                    خذ راحة دقيقة كاملة لتنفس هادئ قبل البدء بالمجموعة الأساسية الوحيدة الفعالة (Working Set) للفشل العضلي التقني.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scientific Volume Audit Modal -->
+<div id="audit-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex justify-center items-center opacity-0 transition-opacity duration-300">
+    <div class="bg-slate-950 border border-slate-900 w-full max-w-lg rounded-2xl shadow-2xl p-6 m-4 max-h-[85vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-4 border-b border-slate-850 pb-3">
+            <h3 class="font-black text-white text-md flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-purpleBrand"></i> التحليل التشريحي وحجم المجموعات الأسبوعي (كريم)</h3>
+            <button onclick="closeScientificAudit()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+        </div>
+        
+        <div class="space-y-4 text-xs text-gray-300 leading-relaxed">
+            <div class="bg-purple-950/20 p-4 rounded-xl border border-purpleBrand/10">
+                <span class="font-extrabold text-purpleBrand block mb-1">لماذا نظام الـ 4 أيام مقاومة هو الأفضل لوزنك (100 كجم) ومذاكرتك؟</span>
+                هذا التقسيم هو الخيار الأمثل على الإطلاق علمياً لظروف طالب الثانوية العامة لأن:
+                <ul class="list-disc list-inside mt-2 space-y-1 text-gray-400">
+                    <li>**تكرار فعال (Double Spike):** تدرب العضلة مرتين أسبوعياً مما يبقي معدل تخليق البروتين العضلي مرتفعاً طوال الأسبوع عكس نظام الـ 3 أيام.</li>
+                    <li>**جلسة خاطفة (Ultra-Short Workouts):** لأنك تقسم عضلاتك على يومين، فكل يوم تمرين يحتوي على 3-4 تمارين فقط! تنتهي الحصة بأكملها في 15 دقيقة فقط، مما يحافظ على تركيزك الذهني للمذاكرة.</li>
+                    <li>**72 ساعة استشفاء للمفاصل:** بالرغم من تمرينك السبت والثلاثاء دفع، إلا أن هناك فاصلاً زمنياً مدته 72 ساعة كاملة بين جلستي الدفع، وهو كافٍ تماماً لإعادة بناء وتر صابونة الركبة وأربطة الكتف لوزنك البالغ 100 كجم.</li>
+                </ul>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 bg-slate-900/50 rounded-xl border border-slate-800 text-center">
+                    <span class="font-bold text-white block">عضلات الدفع (Push)</span>
+                    <span class="text-xs text-brand block mt-1">السبت والثلاثاء</span>
+                    <p class="text-[10px] text-gray-400 mt-1">صدر، كتف، ترايسبس، وسمانة. تفعيل كامل بـ 4 تمارين سريعة للتحفيز المباشر.</p>
+                </div>
+                <div class="p-3 bg-slate-900/50 rounded-xl border border-slate-800 text-center">
+                    <span class="font-bold text-white block">عضلات السحب والأرجل</span>
+                    <span class="text-xs text-gold block mt-1">الأحد والأربعاء</span>
+                    <p class="text-[10px] text-gray-400 mt-1">ظهر، أرجل، بطن وقبضة. توازن تشريحي تام لحماية القطنية والعمود الفقري.</p>
+                </div>
+                <div class="p-3 bg-slate-900/50 rounded-xl border border-slate-800 text-center col-span-2">
+                    <span class="font-bold text-white block">الاستشفاء الفعال والكارديو المنفرد</span>
+                    <span class="text-xs text-accent block mt-1">الاثنين والخميس</span>
+                    <p class="text-[10px] text-gray-400 mt-1">30 دقيقة مشي خفيف لتهيئة العقل وتخفيف حمض اللاكتيك المتراكم مع تنشيط دورة المذاكرة الدموية.</p>
+                </div>
+            </div>
+            
+            <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 text-center text-[11px] font-bold text-gray-200">
+                <i class="fa-solid fa-square-check text-accent mr-1"></i> الـ HIT ليس بكثرة المجموعات، بل بمدى التركيز وبطء الحركة وعصر الخلايا العضلية في المجموعة الواحدة!
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hip Mobility Guide Modal -->
+<div id="hip-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex justify-center items-center opacity-0 transition-opacity duration-300">
+    <div class="bg-slate-950 border border-slate-900 w-full max-w-md rounded-2xl shadow-2xl p-6 m-4">
+        <div class="flex justify-between items-center mb-4 border-b border-slate-900 pb-3">
+            <h3 class="font-black text-white text-md flex items-center gap-2"><i class="fa-solid fa-child-reaching text-accent"></i> 5 دقائق فتح حوض وفك عضلات الحوض والقطنية</h3>
+            <button onclick="closeHipOpeningGuide()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+        </div>
+        
+        <!-- Timer Widget -->
+        <div class="bg-slate-900 p-5 rounded-2xl text-center border border-slate-800 mb-4 flex flex-col items-center justify-center relative overflow-hidden">
+            <div class="text-3xl font-black text-accent font-mono mb-2" id="hip-timer-display">05:00</div>
+            <div class="text-[11px] text-gray-300 mb-3" id="hip-stretch-name">استعد للبدء: وضعية الفراشة (Butterfly Stretch)</div>
+            <div class="flex gap-2">
+                <button id="hip-timer-btn" onclick="toggleHipTimer()" class="bg-accent hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-all flex items-center gap-1">
+                    <i class="fa-solid fa-play"></i> ابدأ المؤقت
+                </button>
+                <button onclick="resetHipTimer()" class="bg-slate-800 hover:bg-slate-700 text-gray-300 text-xs font-bold px-3 py-2 rounded-lg transition-all">
+                    إعادة ضبط
+                </button>
+            </div>
+        </div>
+
+        <div class="space-y-3 text-xs text-gray-300 leading-relaxed max-h-[250px] overflow-y-auto">
+            <div class="p-2 bg-slate-900/50 rounded-lg border border-slate-800 flex gap-2.5 items-start">
+                <span class="bg-accent/20 text-accent font-bold px-2 py-0.5 rounded text-[10px]">دقيقة 1-2</span>
+                <div>
+                    <span class="font-bold text-white block">وضعية الفراشة (Butterfly Stretch):</span>
+                    اجلس على الأرض، الصق باطن قدميك ببعضهما، اضغط ركبتيك للأسفل برفق باستخدام مرفقيك مع استقامة الظهر التامة لفك عضلات الحوض الضامة بسبب الجلوس الطويل للمذاكرة.
+                </div>
+            </div>
+            <div class="p-2 bg-slate-900/50 rounded-lg border border-slate-800 flex gap-2.5 items-start">
+                <span class="bg-accent/20 text-accent font-bold px-2 py-0.5 rounded text-[10px]">دقيقة 2-3.5</span>
+                <div>
+                    <span class="font-bold text-white block">وضعية القرفصاء العميقة (Deep Yogi Squat):</span>
+                    انزل بكعب قدميك بالكامل على الأرض بوضعية سكوات عميق جداً، ادفع ركبتيك للخارج بمرفقيك وحافظ على صدرك مرفوعاً للأعلى لفك عضلات الحوض السفلي والقطنية.
+                </div>
+            </div>
+            <div class="p-2 bg-slate-900/50 rounded-lg border border-slate-800 flex gap-2.5 items-start">
+                <span class="bg-accent/20 text-accent font-bold px-2 py-0.5 rounded text-[10px]">دقيقة 3.5-5</span>
+                <div>
+                    <span class="font-bold text-white block">تمدد السحلية (Lizard Stretch):</span>
+                    خطوة واسعة جداً للأمام برجل واحدة، ضع كفيك بجانب قدمك الأمامية من الداخل، وانزل بحوضك لأسفل برفق لفتح الورك (45 ثانية لكل جانب).
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Chat Bot Modal (Coach Assistant) -->
+<div id="ai-chat-modal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 hidden flex justify-center items-center opacity-0 transition-opacity duration-300">
+    <div class="bg-slate-950 border border-slate-900 w-full max-w-lg rounded-2xl shadow-2xl flex flex-col h-[550px] max-h-[90vh] m-4">
+        <!-- Header -->
+        <div class="p-4 border-b border-slate-900 flex justify-between items-center bg-slate-900 rounded-t-2xl">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-purpleBrand/20 p-2 rounded-xl">
+                    <i class="fa-solid fa-robot text-purple-400 text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="font-black text-white text-sm">كوتش الذكاء الاصطناعي الخاص بك</h3>
+                    <p class="text-[10px] text-gray-400">معدل بنصائح مفاصل الـ 100 كجم والسمانة والبطن للفشل التقني لـ كريم</p>
+                </div>
+            </div>
+            <button onclick="toggleAIChat()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+        </div>
+        <!-- Chat Box -->
+        <div id="ai-chat-box" class="flex-1 overflow-y-auto p-4 flex flex-col gap-3">
+            <div class="bg-slate-900 border border-slate-800 text-gray-200 p-3.5 rounded-2xl rounded-tr-none self-start max-w-[85%] text-xs leading-relaxed">
+                يا أهلاً بيك يا كيمو يا وحش! أنا كوتشك المطور والذكي الملم بكل تفاصيل تمرينك. 
+                <br><br>
+                لقد قمنا بتعديل نظامك ليكون **4 أيام مقاومة فائقة الشدة باللو فوليوم (Pure HIT)**، وضفنا تمارين السمانة الفردية والبطن النشطة صراحة وبأعلى تفعيل علمي لوزنك الـ 100 كجم. اسألني عن أي تمرين أو زاوية مفاصل أو صعوبة تواجهك وسأجيبك بوضوح علمي وبالبلدي المفيد!
+            </div>
+        </div>
+        <!-- Input Area -->
+        <div class="p-3 border-t border-slate-900 bg-slate-950 rounded-b-2xl flex gap-2">
+            <input type="text" id="ai-chat-input" placeholder="اسأل كوتش الـ HIT المطور هنا..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white text-xs focus:outline-none focus:border-purpleBrand transition-all" onkeypress="if(event.key === 'Enter') sendAIMessage()">
+            <button onclick="sendAIMessage()" class="bg-purpleBrand hover:bg-purple-600 text-white px-5 py-2.5 rounded-xl transition-all font-bold text-xs">
+                إرسال <i class="fa-solid fa-paper-plane mr-1"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- AI Performance Analysis Modal -->
+<div id="ai-analysis-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex justify-center items-center opacity-0 transition-opacity duration-300">
+    <div class="bg-slate-950 border border-purple-500/40 w-full max-w-lg rounded-2xl shadow-2xl shadow-purple-950/10 p-6 m-4 fade-in">
+        <h3 class="text-lg font-black text-white mb-4 flex items-center gap-2 border-b border-slate-900 pb-3">
+            <i class="fa-solid fa-chart-line text-purple-400"></i> تحليل الكوتش الفني والأداء لـ كريم
+        </h3>
+        <div id="ai-analysis-content" class="text-gray-300 text-xs leading-relaxed mb-6 min-h-[120px] max-h-[50vh] overflow-y-auto pr-2">
+            جاري معالجة مفاصلك وعداتك يا بطل... <i class="fa-solid fa-spinner fa-spin text-purple-500 ml-2"></i>
+        </div>
+        <div class="flex justify-end">
+            <button onclick="closeAnalysisModal()" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2 rounded-xl text-xs font-bold transition-all border border-slate-800">إغلاق وتطبيق نصائح الكوتش</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const STORAGE_KEY = 'hitTracker_karimProgress_v5';
+    const API_KEY_STORAGE = 'hitTracker_apiKey_v5';
+    
+    let currentDayId = 'saturday';
+    let userProgress = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    let currentApiKey = localStorage.getItem(API_KEY_STORAGE) || '';
+
+    // Scientific 4-Day HIT Workout Split perfectly aligned with user's images & added calf/core exercises
+    const planData = {
+        'saturday': {
+            name: 'السبت',
+            badge: 'يوم الدفع (مقاومة + كارديو + حوض)',
+            cardio: '10 دقائق كارديو متوسط الشدة (بعد المقاومة) + 5 دقائق فتح حوض',
+            isRestDay: false,
+            exercises: [
+                { 
+                    id: 'sat-1', 
+                    name: 'ضغط عادي واسع (Push-ups - Chest Focus)', 
+                    target: '1 مجموعة فعالة | للفشل التقني (RPE 9.5)', 
+                    progression: 'الرتم (4-1-1-1): نزول في 4 ثواني، ثبات ثانية بالأسفل، صعود في ثانية، وعصر ثانية بالأعلى.', 
+                    steps: [
+                        'الزاوية الذهبية للكتف: ضع كفيك أوسع قليلاً من كتفيك. تأكد عند النزول أن كوعك يشكل زاوية 45 درجة مع جذعك (شكل سهم). لا تفتح كوعك لبره بزاوية 90 درجة أبداً لتجنب تدمير مفصل الروتاتور كاف والكتف الأمامي!',
+                        'المدى الحركي الآمن: انزل ببطء شديد على مدار 4 ثوان كاملة حتى يقترب صدرك من ملامسة الأرض بمسافة إصبعين. لا تدع بطنك تتدلى لأسفل، حافظ على استقامة جذعك تماماً.',
+                        'الزفير والشهيق: خذ شهيقاً عميقاً أثناء النزول البطيء (السلبي)، واطرد الزفير بقوة عند دفع الأرض والصعود.',
+                        'عصر العضلة: في نهاية الحركة بالأعلى، اعصر عضلات صدرك بقوة لثانية واحدة دون قفل مفاصل الكوع بالكامل (keep elbows slightly bent) للحفاظ على حمل الـ 100 كجم داخل العضلة وليس على المفصل.',
+                        'متى تتوقف؟ بمجرد أن تشعر في العدة القادمة أن شكل كوعك سيهتز أو أنك لن تستطيع الصعود بتكنيك مثالي، توقف فوراً! هذا هو الفشل التقني (Technical Failure) الذي يبنيك بأمان.'
+                    ] 
+                },
+                { 
+                    id: 'sat-2', 
+                    name: 'ضغط بايك للكتف الأمامي (Pike Push-ups)', 
+                    target: '1 مجموعة فعالة | للفشل التقني (RPE 9-9.5)', 
+                    progression: 'الرتم (3-1-1-1): نزول 3 ثواني، ثبات ثانية، دفع ثانية، عصر ثانية.', 
+                    steps: [
+                        'الوضعية والميكانيكا الحركية: اتخذ وضعية الـ V المقلوبة برفع حوضك للأعلى لأقصى مدى حركي مريح لمرونة الهامسترنج لديك. انظر ليديك.',
+                        'زاوية الهبوط وسقوط الرأس: عند النزول برأسك, لا تنزل بين كفيك مباشرة! حرك رأسك للأمام والأسفل برفق بحيث تصنع يداك ورأسك شكل مثلث متكامل متساوي الأضلاع على الأرض. هذا يضمن عمل مفصل الكتف في مساره التشريحي الآمن.',
+                        'تأمين المرفقين: تأكد أن مرفقيك يتجهان للخلف والداخل أثناء النزول، وليس للخارج. وزن الـ 100 كجم على الكتف حساس جداً، لذا تحكم في النزول السلبي على مدار 3 ثواني.',
+                        'التنفس والدفع: ادفع الأرض بكفيك بقوة للخلف والأسفل كأنك تبعد الأرض عنك، واطرد الزفير، مع العودة الكاملة لوضعية الـ V.'
+                    ] 
+                },
+                { 
+                    id: 'sat-3', 
+                    name: 'ضغط الماس المقرب للترايسبس والترقوة (Diamond/Close Grip)', 
+                    target: '1 مجموعة فعالة | للفشل التقني', 
+                    progression: 'الرتم (3-1-1-1) | نفذه بركبتين على الأرض لتخفيف ضغط الـ 100 كجم وتأمين المرفقين', 
+                    steps: [
+                        'الضبط الكفين: ضع يديك بجانب بعضهما تماماً تحت منتصف صدرك مباشرة لتشكيل شكل الماسة بالإبهام والسبابة. (إذا كان هذا يضغط على معصمك، ابعد كفيك مسافة 10 سم عن بعضهما، فهو يعطي نفس الكفاءة).',
+                        'عزل الترايسبس: انزل ببطء شديد مع إبقاء كوعيك ملتصقين بجنبك تماماً أثناء النزول لتوجيه الحمل التشريحي بالكامل للرأس الطويل للترايسبس والترقوة.',
+                        'حماية مفصل الكوع: ادفع للأعلى واطرد الزفير، وقبل نهاية القفل الكامل لمفصل الكوع بـ 5 درجات، توقف واعصر الترايسبس بقوة. لا تطرق كوعك بقوة بالأعلى (No hyperextension) لتجنب خشونة المرفق.'
+                    ] 
+                },
+                {
+                    id: 'sat-4',
+                    name: 'رفع كعب القدم الفردي للسمانة (Single-Leg Calf Raises)',
+                    target: '1 مجموعة فعالة لكل قدم بالتناوب | للفشل التقني',
+                    progression: 'الرتم الفولاذي (3-2-1-2): نزول 3 ثواني، تمدد ثانيتين بالأسفل، صعود في ثانية، عصر ثانيتين بالأعلى.',
+                    steps: [
+                        'التأثير الجبار لوزن الـ 100 كجم: قف على قدم واحدة على طرف درجة سلم أو على الأرض مباشرة، مع الإمساك بجدار لحفظ التوازن فقط دون الاتكاء عليه.',
+                        'النزول السلبي العميق: انزل بكعب قدمك ببطء شديد على مدار 3 ثواني لأقصى مدى هبوط ممكن لعمل إطالة كاملة لألياف السمانة (Achilles tendon stretch).',
+                        'ثبات التمدد: اثبت في هذا القاع المتمدد لثانيتين كاملتين لمنع استخدام القوة الارتدادية لوتر أكيلس وضمان تشغيل حاد لعضلات السمانة.',
+                        'الانقباض والعصر: ادفع بمشط قدمك للأعلى بقوة في ثانية واحدة حتى تقف على أطراف أصابعك تماماً، واثبت في الأعلى لثانيتين كاملتين مع عصر السمانة بشدة.',
+                        'التبديل: كرر نفس الخطوات للرجل الأخرى فوراً بدون راحة بينهما.'
+                    ]
+                }
+            ]
+        },
+        'sunday': {
+            name: 'الأحد',
+            badge: 'يوم السحب والأرجل (مقاومة + كارديو + حوض)',
+            cardio: '10 دقائق كارديو متوسط الشدة (بعد المقاومة) + 5 دقائق فتح حوض',
+            isRestDay: false,
+            exercises: [
+                { 
+                    id: 'sun-1', 
+                    name: 'عقلة سلبية بطيئة لعضلات الظهر والمجنص (Negative Pull-ups)', 
+                    target: '1 مجموعة فعالة | للفشل التقني الآمن لمفاصلك', 
+                    progression: 'الرتم السلبي الفائق (6-0-1-0): صعود بالكرسي، نزول مقاتل ومقاوم للجاذبية في 6-8 ثواني.', 
+                    steps: [
+                        'الصعود الآمن: استخدم كرسياً ثابتاً للصعود للأعلى بحيث تكون عيناك أو ذقنك فوق مستوى عقلة الباب مباشرة دون مجهود صعود دائرى مجهد لمفصل الكتف.',
+                        'عصر عضلات الظهر: قبل البدء في النزول، اعصر لوحي الكتف ببعضهما بشدة وراء ضهرك كأنك تضغط على ليمونة بينهما لتفعيل عضلات اللاتس والمجنص بالكامل.',
+                        'الهبوط السلبي الفولاذي: انزل لأسفل ببطء شديد وثابت يمتد من 6 إلى 8 ثواني كاملة. وزنك 100 كجم هو أثمن وأقوى مقاومة طبيعية على وجه الأرض لبناء عضلات الظهر هنا! قاوم السقوط بقوة عضلات مجنصك.',
+                        'المدى الحركي الكامل: استمر بالنزول البطيء جداً حتى تنفرد ذراعاك بالكامل تحت لعمل إطالة كاملة للألياف العضلية، ثم اصعد فوراً مجدداً بالكرسي.',
+                        'إنهاء المجموعة: بمجرد أن تعجز عضلات ظهرك عن تأخير هبوطك السلبي لمدة أقل من 4 ثواني وتجد نفسك تسقط بسرعة، توقف فوراً! عضلاتك الآن في قمة تحفيز الـ HIT الآمن.'
+                    ] 
+                },
+                { 
+                    id: 'sun-2', 
+                    name: 'سكوات بوزن الجسم ببطء شديد مع ثبات حركي عميق (Slow Squats)', 
+                    target: '1 مجموعة فعالة | للفشل التقني المريح للمفاصل', 
+                    progression: 'الرتم (4-2-1-0): نزول في 4 ثواني، ثبات ثانيتين بالأسفل، صعود في ثانية بدون قفل الركبة بالأعلى.', 
+                    steps: [
+                        'تأمين الركبة والحوض لوزن 100 كجم: قف بفتحة قدمين أوسع قليلاً من عرض كتفيك، مع توجيه أصابع قدميك للخارج بزاوية 15-30 درجة لتوفير مسار تشريحي مريح لمفصل الفخذ.',
+                        'النزول للخلف وليس للأسفل: ابدأ الحركة بدفع حوضك للخلف أولاً (كأنك تجلس على كرسي خلفك) وليس بثني الركب للأمام. هذا ينقل وزنك لكعب قدمك ويحمي أربطة الركبة الأمامية والرباط الصليبي من الضغط الزائد لوزنك.',
+                        'ثبات الذروة العميق: انزل ببطء شديد على مدار 4 ثوان كاملة حتى يصبح فخذك موازياً تماماً للأرض (زاوية 90 درجة). اثبت في هذا القاع لثانيتين كاملتين لإلغاء القوة الارتدادية وضمان تشغيل حاد للألياف العضلية المستهدفة.',
+                        'الصعود الآمن: ادفع بكعبيك للأعلى بقوة، وعند الوصول للأعلى حافظ على انثناء بسيط جداً في ركبتك لتظل العضلات محملة بالوزن ولا تنقله لمفصل الركبة الغضروفي.'
+                    ] 
+                },
+                { 
+                    id: 'sun-3', 
+                    name: 'رفع ركبة للبطن على العقلة (Hanging Knee Raises)', 
+                    target: '1 مجموعة فعالة | للفشل التقني بدون مرجحة', 
+                    progression: 'الرتم (2-1-1-1): رفع ركب في ثانيتين، ثبات ثانية بالأعلى، نزول في ثانية، تمدد لثانية.', 
+                    steps: [
+                        'التعلق السليم: تعلق بعقلة الباب بقبضة قوية مع الحفاظ على شد جذعك بالكامل ومنع أي حركة اهتزاز أو مرجحة للجسم.',
+                        'الانقباض الفعال للبطن: ارفع ركبتيك ببطء تجاه صدرك باستخدام عضلات بطنك السفلية وليس عضلات الفخذ الضامة. اثبت في الأعلى ثانية واعصر بطنك.',
+                        'النزول السلبي الآمن: انزل ركبتيك لأسفل ببطء شديد (على مدار ثانيتين) لتجنب حدوث أي ارتداد مفاجئ لفقرات الظهر السفلية.'
+                    ] 
+                }
+            ]
+        },
+        'monday': {
+            name: 'الإثنين',
+            badge: 'استشفاء فعال وكارديو منفصل',
+            cardio: '30 دقيقة كارديو خفيف الشدة فقط (مشي لتهيئة العقل وتصفية الذهن للمذاكرة)',
+            isRestDay: true,
+            exercises: []
+        },
+        'tuesday': {
+            name: 'الثلاثاء',
+            badge: 'يوم الدفع الثاني (مقاومة + كارديو + حوض)',
+            cardio: '10 دقائق كارديو متوسط الشدة (بعد المقاومة) + 5 دقائق فتح حوض',
+            isRestDay: false,
+            exercises: [
+                { 
+                    id: 'tue-1', 
+                    name: 'ضغط عادي واسع (Push-ups - Chest Focus)', 
+                    target: '1 مجموعة فعالة | للفشل التقني (RPE 9.5)', 
+                    progression: 'الرتم (4-1-1-1): نزول في 4 ثواني، ثبات ثانية بالأسفل، صعود في ثانية، وعصر ثانية بالأعلى.', 
+                    steps: [
+                        'الزاوية الذهبية للكتف: ضع كفيك أوسع قليلاً من كتفيك. تأكد عند النزول أن كوعك يشكل زاوية 45 درجة مع جذعك (شكل سهم). لا تفتح كوعك لبره بزاوية 90 درجة أبداً لتجنب تدمير مفصل الروتاتور كاف والكتف الأمامي!',
+                        'المدى الحركي الآمن: انزل ببطء شديد على مدار 4 ثوان كاملة حتى يقترب صدرك من ملامسة الأرض بمسافة إصبعين. لا تدع بطنك تتدلى لأسفل، حافظ على استقامة جذعك تماماً.',
+                        'الزفير والشهيق: خذ شهيقاً عميقاً أثناء النزول البطيء (السلبي)، واطرد الزفير بقوة عند دفع الأرض والصعود.',
+                        'عصر العضلة: في نهاية الحركة بالأعلى، اعصر عضلات صدرك بقوة لثانية واحدة دون قفل مفاصل الكوع بالكامل (keep elbows slightly bent) للحفاظ على حمل الـ 100 كجم داخل العضلة وليس على المفصل.',
+                        'متى تتوقف؟ بمجرد أن تشعر في العدة القادمة أن شكل كوعك سيهتز أو أنك لن تستطيع الصعود بتكنيك مثالي، توقف فوراً! هذا هو الفشل التقني (Technical Failure) الذي يبنيك بأمان.'
+                    ] 
+                },
+                { 
+                    id: 'tue-2', 
+                    name: 'ضغط بايك للكتف الأمامي (Pike Push-ups)', 
+                    target: '1 مجموعة فعالة | للفشل التقني (RPE 9-9.5)', 
+                    progression: 'الرتم (3-1-1-1): نزول 3 ثواني، ثبات ثانية، دفع ثانية، عصر ثانية.', 
+                    steps: [
+                        'الوضعية والميكانيكا الحركية: اتخذ وضعية الـ V المقلوبة برفع حوضك للأعلى لأقصى مدى حركي مريح لمرونة الهامسترنج لديك. انظر ليديك.',
+                        'زاوية الهبوط وسقوط الرأس: عند النزول برأسك، لا تنزل بين كفيك مباشرة! حرك رأسك للأمام والأسفل برفق بحيث تصنع يداك ورأسك شكل مثلث متكامل متساوي الأضلاع على الأرض. هذا يضمن عمل مفصل الكتف في مساره التشريحي الآمن.',
+                        'تأمين المرفقين: تأكد أن مرفقيك يتجهان للخلف والداخل أثناء النزول، وليس للخارج. وزن الـ 100 كجم على الكتف حساس جداً، لذا تحكم في النزول السلبي على مدار 3 ثواني.',
+                        'التنفس والدفع: ادفع الأرض بكفيك بقوة للخلف والأسفل كأنك تبعد الأرض عنك، واطرد الزفير، مع العودة الكاملة لوضعية الـ V.'
+                    ] 
+                },
+                { 
+                    id: 'tue-3', 
+                    name: 'ضغط الماس المقرب للترايسبس والترقوة (Diamond/Close Grip)', 
+                    target: '1 مجموعة فعالة | للفشل التقني', 
+                    progression: 'الرتم (3-1-1-1) | نفذه بركبتين على الأرض لتخفيف ضغط الـ 100 كجم وتأمين المرفقين', 
+                    steps: [
+                        'الضبط الكفين: ضع يديك بجانب بعضهما تماماً تحت منتصف صدرك مباشرة لتشكيل شكل الماسة بالإبهام والسبابة. (إذا كان هذا يضغط على معصمك، ابعد كفيك مسافة 10 سم عن بعضهما، فهو يعطي نفس الكفاءة).',
+                        'عزل الترايسبس: انزل ببطء شديد مع إبقاء كوعيك ملتصقين بجنبك تماماً أثناء النزول لتوجيه الحمل التشريحي بالكامل للرأس الطويل للترايسبس والترقوة.',
+                        'حماية مفصل الكوع: ادفع للأعلى واطرد الزفير, وقبل نهاية القفل الكامل لمفصل الكوع بـ 5 درجات، توقف واعصر الترايسبس بقوة. لا تطرق كوعك بقوة بالأعلى (No hyperextension) لتجنب خشونة المرفق.'
+                    ] 
+                },
+                {
+                    id: 'tue-4',
+                    name: 'رفع كعب القدم الفردي للسمانة (Single-Leg Calf Raises)',
+                    target: '1 مجموعة فعالة لكل قدم بالتناوب | للفشل التقني',
+                    progression: 'الرتم الفولاذي (3-2-1-2): نزول 3 ثواني، تمدد ثانيتين بالأسفل، صعود في ثانية، عصر ثانيتين بالأعلى.',
+                    steps: [
+                        'التأثير الجبار لوزن الـ 100 كجم: قف على قدم واحدة على طرف درجة سلم أو على الأرض مباشرة، مع الإمساك بجدار لحفظ التوازن فقط دون الاتكاء عليه.',
+                        'النزول السلبي العميق: انزل بكعب قدمك ببطء شديد على مدار 3 ثواني لأقصى مدى هبوط ممكن لعمل إطالة كاملة لألياف السمانة (Achilles tendon stretch).',
+                        'ثبات التمدد: اثبت في هذا القاع المتمدد لثانيتين كاملتين لمنع استخدام القوة الارتدادية لوتر أكيلس وضمان تشغيل حاد لعضلات السمانة.',
+                        'الانقباض والعصر: ادفع بمشط قدمك للأعلى بقوة في ثانية واحدة حتى تقف على أطراف أصابعك تماماً، واثبت في الأعلى لثانيتين كاملتين مع عصر السمانة بشدة.',
+                        'التبديل: كرر نفس الخطوات للرجل الأخرى فوراً بدون راحة بينهما.'
+                    ]
+                }
+            ]
+        },
+        'wednesday': {
+            name: 'الأربعاء',
+            badge: 'يوم السحب والأرجل الثاني (مقاومة + كارديو + حوض)',
+            cardio: '10 دقائق كارديو متوسط الشدة (بعد المقاومة) + 5 دقائق فتح حوض',
+            isRestDay: false,
+            exercises: [
+                { 
+                    id: 'wed-1', 
+                    name: 'سحب ذعام مقلوب لمنتصف الظهر (Inverted Rows)', 
+                    target: '1 مجموعة فعالة | للفشل التقني', 
+                    progression: 'الرتم (2-2-1-1): صعود في ثانية، عصر وثبات ثانيتين بالأعلى، نزول في ثانيتين.', 
+                    steps: [
+                        'وضعية البداية والتأمين: استلقِ تحت حافة الطاولة أو امسك عقلة باب منخفضة بقبضة يد واسعة باطنها يتجه للداخل. حفظ على استقامة جسمك كخط لوح خشب مستقيم.',
+                        'قوة السحب: اسحب صدرك للأعلى باتجاه الحافة عن طريق دفع كوعيك للخلف والأسفل. ركز تفكيرك بالكامل في دفع مرفقيك للخلف وليس سحب يديك لتفعيل كامل لعضلات منتصف الظهر (Rhomboids) والترابيس الوسطى.',
+                        'عصر الذروة: عندما تلامس صدرك الحافة، اثبت ثانية إلى ثانيتين كاملتين مع عصر عضلات ضهرك بقوة وعنف.',
+                        'النزول والتحكم: انزل لأسفل في ثانيتين ببطء وتحكم واطرد الزفير عند الصعود.'
+                    ] 
+                },
+                { 
+                    id: 'wed-2', 
+                    name: 'طعن خلفي بالتبادل بوزن الجسم (Reverse Lunges)', 
+                    target: '1 مجموعة فعالة | للفشل التقني (لكل قدم بالتناوب)', 
+                    progression: 'الرتم (3-1-1-1): خطوة ومرونة خلفية، نزول 3 ثواني، ثبات ثانية، ودفع صعود.', 
+                    steps: [
+                        'لماذا الطعن الخلفي؟ الطعن الخلفي أرحم بـ 200% على صابونة الركبة والأوتار من الطعن الأمامي للاعب بوزن 100 كجم، لأنه لا يولد طاقة دفع ارتدادية للأمام.',
+                        'التوازن الميكانيكي: ارجع بقدمك خطوة واسعة ومتناسقة للخلف، واهبط ببطء شديد لأسفل حتى تشكل ركبتك الأمامية زاوية 90 درجة قائمة تماماً. تأكد أن ركبتك الأمامية لا تتعدى مستوى أصابع قدمك أبداً!',
+                        'ميل الجذع الذكي: ميل بجذعك للأمام بزاوية 15 درجة بسيطة لتركيز نسبة الحمل الأعلى على عضلات الفخذ الخلفية والمؤخرة، مما يزيل الضغط الزائد من فوق وتر الصابونة الأمامي للركبة.',
+                        'الدفع من الكعب الأمامي: عند الصعود، ادفع بكعب قدمك الأمامية المزروعة في الأرض بقوة واطرد الزفير.'
+                    ] 
+                },
+                {
+                    id: 'wed-3',
+                    name: 'البلانك الروسي النشط لعضلات البطن العميقة (Active RKC Plank)',
+                    target: '1 مجموعة فعالة | للفشل التقني (أقصى وقت من الانقباض العنيف)',
+                    progression: 'الانقباض العضلي الكلي الإرادي بدلاً من مجرد الانتظار السلبي.',
+                    steps: [
+                        'سر التكنيك الروسي: اتخذ وضعية البلانك العادي على المرفقين وأطراف أصابع القدم. لكن هنا لا تنتظر سلبياً مرور الوقت!',
+                        'تفعيل الكور الفولاذي: اسحب مرفقيك باتجاه قدميك وقدميك باتجاه مرفقيك (دون تحريكهما فعلياً من الأرض) لإنشاء انقباض إرادي عنيف في عضلات البطن.',
+                        'شد الجسم بالكامل: اعصر عضلات المؤخرة (Glutes) وعضلات الفخذ الأمامية (Quads) بأقصى قوة ممكنة. شد جسمك بأكمله كأنه صخرة صلبة.',
+                        'التنفس والوقت: خذ أنفاساً قصيرة ومتحكماً بها. الاستمرار بهذا الأسلوب العنيف لمدة 30 إلى 45 ثانية يعادل علمياً 5 دقائق من البلانك العادي ويحمي عضلات قطنيتك تماماً من الجلوس للمذاكرة.',
+                        'النهاية: بمجرد عجزك عن الحفاظ على هذا الانقباض العنيف للبطن وسقوط حوضك لأسفل، توقف فوراً.'
+                    ]
+                },
+                { 
+                    id: 'wed-4', 
+                    name: 'أداة تقوية القبضة (Hand Gripper)', 
+                    target: '1 مجموعة فعالة | للفشل التقني لكل يد بالتناوب', 
+                    progression: 'الرتم (2-2-1-2): قفل في ثانية، عصر وثبات ثانيتين، فتح بطيء في ثانيتين.', 
+                    steps: [
+                        'الإمساك الصحيح: امسك مقبض أداة تقوية القبضة بحيث يقع المقبض السفلي على باطن الكوع الداخلي تحت الخنصر والبنصر، والمقبض العلوي على عظام المشط تحت الإبهام.',
+                        'القفل والانضغاط الكامل: اضغط بقوة حتى يتلامس المقبضان تماماً. اثبت في هذا الانقباض الكامل لمدة ثانيتين كاملتين لعصر عضلات الساعد والقبضة.',
+                        'الفتح السلبي البطيء: افتح القبضة ببطء شديد ومقاوم للضغط على مدار ثانيتين كاملتين لتجنب تضرر أربطة المعصم.'
+                    ] 
+                }
+            ]
+        },
+        'thursday': {
+            name: 'الخميس',
+            badge: 'استشفاء فعال وكارديو منفصل',
+            cardio: '30 دقيقة كارديو خفيف الشدة فقط (مشي لتهيئة العقل وتصفية الذهن للمذاكرة)',
+            isRestDay: true,
+            exercises: []
+        },
+        'friday': {
+            name: 'الجمعة',
+            badge: 'راحة تامة إجبارية وعلاج استشفائي',
+            cardio: 'راحة تامة إجبارية (مفيش أي تمرين مبرمج، بتكتفي فقط بالمشي الطبيعي والمسجد)',
+            isRestDay: true,
+            exercises: []
+        }
+    };
+
+    // --- STREAMING_CHUNK: Date-based redirection algorithm for instant loads ---
+    function getTodayDayId() {
+        const daysMap = {
+            0: 'sunday',    // الأحد
+            1: 'monday',    // الإثنين
+            2: 'tuesday',   // الثلاثاء
+            3: 'wednesday', // الأربعاء
+            4: 'thursday',  // الخميس
+            5: 'friday',    // الجمعة
+            6: 'saturday'   // السبت
+        };
+        const dayIndex = new Date().getDay();
+        return daysMap[dayIndex] || 'saturday'; 
+    }
+
+    function initApp() {
+        if(currentApiKey) {
+            document.getElementById('api-key-input').value = currentApiKey;
+        }
+        renderDaysNav();
+        const todayId = getTodayDayId();
+        selectDay(todayId); 
+    }
+
+    // --- STREAMING_CHUNK: Dynamically rendering Days navigation tabs ---
+    function renderDaysNav() {
+        const nav = document.getElementById('days-nav');
+        nav.innerHTML = '';
+        
+        Object.keys(planData).forEach(dayId => {
+            const day = planData[dayId];
+            const isRest = day.isRestDay;
+            const btn = document.createElement('button');
+            btn.className = `day-btn whitespace-nowrap lg:w-full text-right px-4 py-3 rounded-xl font-bold transition-all flex items-center justify-between border-2
+                            ${dayId === currentDayId 
+                                ? 'bg-gradient-to-l from-brand to-purpleBrand text-white border-brand shadow-lg glow-brand' 
+                                : 'bg-slate-900 border-slate-900 text-gray-400 hover:bg-slate-800 hover:text-white'}`;
+            btn.onclick = () => selectDay(dayId);
+            
+            let icon = isRest 
+                ? '<i class="fa-solid fa-moon text-gray-500"></i>' 
+                : '<i class="fa-solid fa-fire text-brand"></i>';
+            if(dayId === currentDayId) {
+                icon = isRest 
+                    ? '<i class="fa-solid fa-couch text-white"></i>' 
+                    : '<i class="fa-solid fa-fire-flame-curved text-white pulse-active"></i>';
+            }
+
+            btn.innerHTML = `
+                <div class="flex flex-col text-right">
+                    <span class="text-xs lg:text-sm font-black">${day.name}</span>
+                    <span class="text-[9px] font-bold text-gray-400 max-w-[140px] truncate">${day.badge}</span>
+                </div> 
+                ${icon}
+            `;
+            nav.appendChild(btn);
+        });
+    }
+
+    // --- STREAMING_CHUNK: Injecting Active Workout, Timeline, and Exercise Rows ---
+    function selectDay(dayId) {
+        currentDayId = dayId;
+        renderDaysNav(); 
+        
+        const day = planData[dayId];
+        
+        document.getElementById('current-day-title').innerText = day.name;
+        document.getElementById('current-day-type').innerText = day.cardio;
+        document.getElementById('cardio-target').innerText = day.cardio;
+        
+        // Load Cardio check status
+        document.getElementById('cardio-done').checked = userProgress[`${dayId}_cardio`] || false;
+
+        // Render Today's Step-by-Step Chronological Timeline Card
+        renderTimeline(dayId);
+
+        const container = document.getElementById('workout-container');
+        container.classList.remove('fade-in');
+        void container.offsetWidth; // Force Reflow
+        container.classList.add('fade-in');
+
+        if (day.isRestDay) {
+            let messageHTML = '';
+            if (dayId === 'friday') {
+                messageHTML = `
+                    <div class="flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="bg-emerald-950/40 p-5 rounded-full border border-emerald-500/20 mb-4 shadow-lg glow-accent">
+                            <i class="fa-solid fa-mosque text-5xl text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-black text-white mb-2">راحة تامة إجبارية واستشفاء (جمعة مباركة يا كريم)</h3>
+                        <p class="text-xs text-gray-400 max-w-md leading-relaxed">
+                            اليوم مفيش أي تمرين رياضي مبرمج. بتكتفي فقط بالمشي الطبيعي المعتدل والذهاب للمسجد. ركّز في راحتك، تغذيتك، وتصفية ذهنك تماماً لمواصلة الدراسة بطاقة متجددة! المفاصل بتاخد إجازة تامة النهارده.
+                        </p>
+                    </div>
+                `;
+            } else {
+                messageHTML = `
+                    <div class="flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="bg-blue-950/40 p-5 rounded-full border border-blue-500/20 mb-4 shadow-lg glow-brand">
+                            <i class="fa-solid fa-heart-pulse text-5xl text-brand"></i>
+                        </div>
+                        <h3 class="text-xl font-black text-white mb-2">يوم راحة سلبية واستشفاء فعال ومذاكرة!</h3>
+                        <p class="text-xs text-gray-400 max-w-md leading-relaxed">
+                            مطلوب اليوم **راحة من أي أحمال أو مقاومة**. عضلاتك تُبنى الآن وجهازك العصبي يستعيد طاقته للمذاكرة، لا ترهق نفسك في التدريب اليوم! يمكنك الاكتفاء بـ 30 دقيقة مشي خفيف للدورة الدموية والتركيز.
+                        </p>
+                    </div>
+                `;
+            }
+            container.innerHTML = messageHTML;
+            return;
+        }
+
+        let tableHTML = `
+            <table class="w-full text-right border-collapse mt-4 min-w-[650px]">
+                <thead>
+                    <tr class="text-gray-400 border-b border-slate-800 text-[11px] font-bold">
+                        <th class="pb-3 pr-2 w-[45%]">التمرين وزوايا الحركة والمفاصل بالتفصيل</th>
+                        <th class="pb-3 px-2 w-[22%]">طريقة التطور والشدة والـ Tempo</th>
+                        <th class="pb-3 px-2 text-center w-[15%]">تسجيل الأداء</th>
+                        <th class="pb-3 pl-2 w-[18%]">ملاحظات البطل</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-900">
+        `;
+
+        day.exercises.forEach((ex, index) => {
+            const savedReps = userProgress[`${ex.id}_reps`] || '';
+            const savedNotes = userProgress[`${ex.id}_notes`] || '';
+            const savedRPE = userProgress[`${ex.id}_rpe`] || '9.5';
+            
+            const targetSetText = ex.target;
+            
+            let stepsHTML = `
+                <button onclick="toggleSteps('${ex.id}')" class="mt-2 text-brand text-[10px] font-bold hover:text-white transition-all flex items-center gap-1.5 bg-brand/10 hover:bg-brand/20 px-2 py-1 rounded-md border border-brand/10">
+                    <i class="fa-solid fa-circle-question"></i> كيف تؤدي زوايا التمرين ومفاصلك بأمان وعمق؟
+                </button>
+                <div id="steps-${ex.id}" class="hidden mt-2 p-3.5 bg-slate-950 rounded-xl border border-slate-900 text-xs text-gray-300 transition-all leading-relaxed">
+                    <ul class="list-decimal list-inside space-y-2">
+                        ${ex.steps.map(step => `<li class="font-semibold text-gray-400">${step}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            tableHTML += `
+                <tr class="hover:bg-slate-900/20 transition-all">
+                    <td class="py-4 pr-2 align-top">
+                        <div class="font-bold text-white text-sm mb-1">${index + 1}. ${ex.name}</div>
+                        <div class="text-[10px] text-accent bg-accent/10 inline-block px-2.5 py-1 rounded-md font-bold border border-accent/10">${targetSetText}</div>
+                        ${stepsHTML}
+                    </td>
+                    <td class="py-4 px-2 align-top">
+                        <p class="text-[10px] text-gray-400 leading-relaxed bg-slate-900 border border-slate-800 p-2.5 rounded-xl">${ex.progression}</p>
+                    </td>
+                    <td class="py-4 px-2 text-center align-top flex flex-col gap-2">
+                        <div>
+                            <span class="text-[9px] text-accent font-bold block mb-1">السابق: ${savedReps || 'لا يوجد'}</span>
+                            <input type="text" id="${ex.id}_reps" placeholder="عدات اليوم" value="${savedReps}" oninput="autoSaveProgress()"
+                                   class="w-full bg-slate-950 border border-slate-850 rounded-lg px-2 py-2 text-center text-xs text-white font-bold focus:outline-none focus:border-brand transition-all">
+                        </div>
+                        <div>
+                            <span class="text-[9px] text-gold font-bold block mb-1">مقياس الجهد RPE:</span>
+                            <select id="${ex.id}_rpe" onchange="autoSaveProgress()" class="w-full bg-slate-950 border border-slate-850 rounded-lg px-1 py-1 text-center text-[10px] text-white focus:outline-none focus:border-gold transition-all">
+                                <option value="10" ${savedRPE === '10' ? 'selected' : ''}>10 (فشل تام متهور)</option>
+                                <option value="9.5" ${savedRPE === '9.5' ? 'selected' : ''}>9.5 (فشل تقني آمن - مفضل)</option>
+                                <option value="9" ${savedRPE === '9' ? 'selected' : ''}>9.0 (متبقي عدة واحدة بالاحتياط)</option>
+                                <option value="8" ${savedRPE === '8' ? 'selected' : ''}>8.0 (متبقي عدتين بالاحتياط)</option>
+                            </select>
+                        </div>
+                    </td>
+                    <td class="py-4 pl-2 align-top">
+                        <input type="text" id="${ex.id}_notes" value="${savedNotes}" placeholder="صعوبة حركة، تعب مفاصل..." oninput="autoSaveProgress()"
+                               class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-brand transition-all">
+                    </td>
+                </tr>
+            `;
+        });
+
+        tableHTML += `</tbody></table>`;
+        container.innerHTML = tableHTML;
+    }
+
+    // --- STREAMING_CHUNK: Dynamic Timeline Step Renderer ---
+    function renderTimeline(dayId) {
+        const timelineSteps = document.getElementById('timeline-steps');
+        const day = planData[dayId];
+        timelineSteps.innerHTML = '';
+
+        if (day.isRestDay) {
+            // Timeline for recovery days
+            timelineSteps.innerHTML = `
+                <div class="bg-slate-900 border border-emerald-950 p-3 rounded-xl flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-emerald-500/10 text-accent text-xs flex items-center justify-center font-bold">1</span>
+                    <div>
+                        <span class="font-bold text-white text-[11px] block">استشفاء عصبي وعضلي تام</span>
+                        <span class="text-[9px] text-gray-400">مفيش تمارين مقاومة ولا تسخين</span>
+                    </div>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-slate-800 text-gray-400 text-xs flex items-center justify-center font-bold">2</span>
+                    <div>
+                        <span class="font-bold text-white text-[11px] block">التركيز والمذاكرة</span>
+                        <span class="text-[9px] text-gray-400">اليوم مخصص للدراسة والتحصيل العالي</span>
+                    </div>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-slate-800 text-gray-400 text-xs flex items-center justify-center font-bold">3</span>
+                    <div>
+                        <span class="font-bold text-white text-[11px] block">مشي خفيف (30 دقيقة)</span>
+                        <span class="text-[9px] text-gray-400">اختياري لتصفية الذهن وتنشيط الدم</span>
+                    </div>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-slate-800 text-gray-400 text-xs flex items-center justify-center font-bold">4</span>
+                    <div>
+                        <span class="font-bold text-white text-[11px] block">فتح حوض (اختياري)</span>
+                        <span class="text-[9px] text-gray-400">5 دقائق فقط كبريك من المذاكرة لضهرك</span>
+                    </div>
+                </div>
+            `;
+        } else {
+            // Chronological Timeline for workout days
+            timelineSteps.innerHTML = `
+                <div class="bg-slate-900 border border-blue-900 p-3 rounded-xl flex items-center gap-2.5 border-r-4 border-r-brand">
+                    <span class="w-6 h-6 rounded-full bg-brand/10 text-brand text-xs flex items-center justify-center font-black">1</span>
+                    <div>
+                        <span class="font-extrabold text-white text-[11px] block flex items-center gap-1">الإحماء الديناميكي <i class="fa-solid fa-flag text-[9px] text-brand"></i></span>
+                        <span class="text-[9px] text-gray-400">دقيقتين مفاصل + مجموعة تغذية</span>
+                    </div>
+                </div>
+                <div class="bg-slate-900 border border-purple-900 p-3 rounded-xl flex items-center gap-2.5 border-r-4 border-r-purpleBrand">
+                    <span class="w-6 h-6 rounded-full bg-purpleBrand/10 text-purple-400 text-xs flex items-center justify-center font-black">2</span>
+                    <div>
+                        <span class="font-extrabold text-white text-[11px] block">المقاومة العنيفة (HIT)</span>
+                        <span class="text-[9px] text-gray-400">التمارين الأساسية للفشل التقني</span>
+                    </div>
+                </div>
+                <div class="bg-slate-900 border border-emerald-900 p-3 rounded-xl flex items-center gap-2.5 border-r-4 border-r-accent">
+                    <span class="w-6 h-6 rounded-full bg-accent/10 text-accent text-xs flex items-center justify-center font-black">3</span>
+                    <div>
+                        <span class="font-extrabold text-white text-[11px] block">الكارديو (10 دقائق)</span>
+                        <span class="text-[9px] text-gray-400">شدة متوسطة بعد المقاومة مباشرة</span>
+                    </div>
+                </div>
+                <div class="bg-slate-900 border border-amber-900 p-3 rounded-xl flex items-center gap-2.5 border-r-4 border-r-gold">
+                    <span class="w-6 h-6 rounded-full bg-gold/10 text-gold text-xs flex items-center justify-center font-black">4</span>
+                    <div>
+                        <span class="font-extrabold text-white text-[11px] block">فتح الحوض الاستشفائي</span>
+                        <span class="text-[9px] text-gray-400">5 دقائق في نهاية الحصة وجسمك سخن</span>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    function toggleSteps(id) {
+        const element = document.getElementById(`steps-${id}`);
+        element.classList.toggle('hidden');
+        if(!element.classList.contains('hidden')){
+            element.classList.add('fade-in');
+        }
+    }
+
+    // --- STREAMING_CHUNK: Realtime auto-save on change triggers and user alerts ---
+    function autoSaveProgress() {
+        const day = planData[currentDayId];
+        userProgress[`${currentDayId}_cardio`] = document.getElementById('cardio-done').checked;
+
+        if (!day.isRestDay) {
+            day.exercises.forEach(ex => {
+                const repsInput = document.getElementById(`${ex.id}_reps`);
+                const notesInput = document.getElementById(`${ex.id}_notes`);
+                const rpeInput = document.getElementById(`${ex.id}_rpe`);
+                
+                if(repsInput) {
+                    userProgress[`${ex.id}_reps`] = repsInput.value.trim();
+                }
+                if(notesInput) {
+                    userProgress[`${ex.id}_notes`] = notesInput.value.trim();
+                }
+                if(rpeInput) {
+                    userProgress[`${ex.id}_rpe`] = rpeInput.value;
+                }
+            });
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress));
+    }
+
+    function saveSession() {
+        autoSaveProgress();
+        showNotification('تم حفظ أدائك وتحديث السجل الذهني بنجاح! كوتش الـ HIT يحييك.', 'success');
+        selectDay(currentDayId);
+    }
+
+    // --- STREAMING_CHUNK: System popups and audio signal generators ---
+    function showNotification(message, type) {
+        const notif = document.createElement('div');
+        notif.className = `fixed bottom-4 left-1/2 transform -translate-x-1/2 px-6 py-3.5 rounded-xl shadow-2xl font-bold text-xs text-white z-50 fade-in border border-white/10
+                           ${type === 'success' ? 'bg-accent' : type === 'danger' ? 'bg-danger' : 'bg-brand'}`;
+        notif.innerHTML = type === 'danger' 
+            ? `<i class="fa-solid fa-triangle-exclamation mr-2 text-base"></i> ${message}` 
+            : `<i class="fa-solid fa-circle-check mr-2 text-base"></i> ${message}`;
+        document.body.appendChild(notif);
+        
+        setTimeout(() => {
+            notif.style.opacity = '0';
+            notif.style.transform = 'translate(-50%, 20px)';
+            notif.style.transition = 'all 0.3s ease';
+            setTimeout(() => notif.remove(), 300);
+        }, 3500);
+    }
+
+    let restInterval = null;
+    function startRestTimer(seconds) {
+        clearInterval(restInterval);
+        const display = document.getElementById('rest-timer-display');
+        let timeLeft = seconds;
+        
+        playTimerSound(800, 0.1); // Quick start beep
+        
+        restInterval = setInterval(() => {
+            const minutes = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            display.innerText = `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(restInterval);
+                display.innerText = "00:00";
+                playTimerSound(1200, 0.8);
+                setTimeout(() => playTimerSound(1200, 0.8), 300);
+                showNotification('انتهت فترة الراحة! ابدأ مجموعتك القادمة بتركيز مطلق وتكنيك حديدي!', 'brand');
+            }
+            timeLeft--;
+        }, 1000);
+    }
+
+    function stopRestTimer() {
+        clearInterval(restInterval);
+        document.getElementById('rest-timer-display').innerText = "02:30";
+    }
+
+    // Web Audio API Synth beep generator (No external files needed)
+    function playTimerSound(freq, duration) {
+        try {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            oscillator.start();
+            oscillator.stop(audioCtx.currentTime + duration);
+        } catch (e) {
+            console.log("Audio context blocked by browser gesture permissions.");
+        }
+    }
+
+    // --- STREAMING_CHUNK: Managing Modal visibility states ---
+    function toggleSettingsModal() {
+        const modal = document.getElementById('settings-modal');
+        if (modal.classList.contains('hidden')) {
+            document.getElementById('api-key-input').value = currentApiKey;
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        } else {
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+    }
+
+    function saveApiKey() {
+        const input = document.getElementById('api-key-input').value.trim();
+        currentApiKey = input;
+        localStorage.setItem(API_KEY_STORAGE, currentApiKey);
+        showNotification('تم حفظ مفتاح الذكاء الاصطناعي بنجاح ومزامنته!', 'success');
+        toggleSettingsModal();
+    }
+
+    function showWarmupGuide() {
+        const modal = document.getElementById('warmup-modal');
+        modal.classList.remove('hidden');
+        setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    }
+
+    function closeWarmupGuide() {
+        const modal = document.getElementById('warmup-modal');
+        modal.classList.add('opacity-0');
+        setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    function showHipOpeningGuide() {
+        const modal = document.getElementById('hip-modal');
+        modal.classList.remove('hidden');
+        setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    }
+
+    function closeHipOpeningGuide() {
+        const modal = document.getElementById('hip-modal');
+        modal.classList.add('opacity-0');
+        setTimeout(() => modal.classList.add('hidden'), 300);
+        resetHipTimer();
+    }
+
+    function showScientificAudit() {
+        const modal = document.getElementById('audit-modal');
+        modal.classList.remove('hidden');
+        setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    }
+
+    function closeScientificAudit() {
+        const modal = document.getElementById('audit-modal');
+        modal.classList.add('opacity-0');
+        setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    // --- STREAMING_CHUNK: Running active timer logic for hip stretches ---
+    let hipInterval = null;
+    let hipTimeLeft = 300; // 5 mins
+    let hipIsRunning = false;
+
+    function toggleHipTimer() {
+        const btn = document.getElementById('hip-timer-btn');
+        if (hipIsRunning) {
+            clearInterval(hipInterval);
+            btn.innerHTML = '<i class="fa-solid fa-play"></i> استئناف';
+            hipIsRunning = false;
+        } else {
+            hipIsRunning = true;
+            btn.innerHTML = '<i class="fa-solid fa-pause"></i> إيقاف مؤقت';
+            
+            hipInterval = setInterval(() => {
+                hipTimeLeft--;
+                updateHipTimerDisplay();
+                
+                if (hipTimeLeft <= 0) {
+                    clearInterval(hipInterval);
+                    playTimerSound(1000, 1.5);
+                    showNotification('تم فتح الحوض وتخفيف الضغط بنجاح! استمر في التميز يا بطل.', 'success');
+                    resetHipTimer();
+                }
+            }, 1000);
+        }
+    }
+
+    function resetHipTimer() {
+        clearInterval(hipInterval);
+        hipTimeLeft = 300;
+        hipIsRunning = false;
+        document.getElementById('hip-timer-btn').innerHTML = '<i class="fa-solid fa-play"></i> ابدأ المؤقت';
+        updateHipTimerDisplay();
+    }
+
+    function updateHipTimerDisplay() {
+        const display = document.getElementById('hip-timer-display');
+        const nameDisplay = document.getElementById('hip-stretch-name');
+        
+        const minutes = Math.floor(hipTimeLeft / 60);
+        const secs = hipTimeLeft % 60;
+        display.innerText = `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        
+        if (hipTimeLeft > 180) { // first 2 mins
+            nameDisplay.innerHTML = '<span class="text-accent font-bold"><i class="fa-solid fa-child"></i> وضعية الفراشة (Butterfly Stretch):</span> تمديد العضلات المقربة ومفاصل الحوض بنعومة.';
+        } else if (hipTimeLeft > 90) { // next 1.5 mins
+            nameDisplay.innerHTML = '<span class="text-accent font-bold"><i class="fa-solid fa-person-praying"></i> وضعية القرفصاء العميقة (Yogi Squat):</span> فتح الحوض وتمديد الفقرات القطنية وأسفل الظهر.';
+        } else { // last 1.5 mins
+            nameDisplay.innerHTML = '<span class="text-accent font-bold"><i class="fa-solid fa-person-running"></i> تمدد السحلية (Lizard Stretch):</span> مرونة كاملة للوركين (بدل الأرجل بالتبادل).';
+        }
+    }
+
+    // --- STREAMING_CHUNK: Prompt guidelines and instruction rules for Gemini ---
+    const systemInstruction = `
+    أنت مدرب لياقة بدنية مصري صارم وخبير عالمي فئة أولى في نظام 'اللو فوليوم' (HIT) وخبير في فتح الحوض والإحماء الديناميكي والمفاصل وتخسيس وإدارة وزن 100 كجم.
+    تتحدث باللهجة المصرية العامية التحفيزية الحماسية والداعمة للأبطال.
+    اسم المتدرب الذي تكلمه هو: "كريم".
+    معلومات كريم: 19 سنة، وزنه 100 كيلو، طالب في الصف الثالث الثانوي (ثانوية عامة ومضغوط جداً دراسياً).
+    فلسفته التدريبية: يرفض الفشل المطلق التدميري والنزول السلبي الإجباري المؤدي لانهيار مفاصله، بل يتمرن للفشل الفني/التقني (Technical Failure / RPE 9.5) أي عندما يعجز عن أداء العدة القادمة بتكنيك صحيح، وهذا هو قمة الفهم والاحترافية الرياضية التي تشجعه عليها بقوة!
+    تمارين السمانة والبطن:
+    1. السمانة: تمرين Single-Leg Calf Raises بوزن جسمه الـ 100 كجم وهو تفعيل جبار ومبني على أسس أمان المفاصل والـ HIT (مجموعة واحدة للفشل التقني السبت والثلاثاء).
+    2. البطن والكور: تمرين Hanging Knee Raises يوم الأحد وتمرين Active RKC Plank الروسي النشط يوم الأربعاء (لتجنب ضغط القطنية وحماية العمود الفقري أثناء الجلوس للمذاكرة).
+    نظام التمرين المعتمد: 4 أيام مقاومة فائدة الشدة باللو فوليوم (Pure HIT - مجموعة واحدة لكل تمرين حتى الفشل التقني)، وهو النظام الأسطوري الذي يربط بين البناء العضلي السريع ومراعاة وقته للمذاكرة.
+    الترتيب الزمني اليومي المعتمد في يوم التمرين:
+    1. الإحماء الديناميكي (قبل المقاومة مباشرة - ممنوع تماما في أيام الراحة).
+    2. تمرين المقاومة الشديدة (الـ Working Sets).
+    3. الكارديو (10 دقائق بعد المقاومة مباشرة).
+    4. فتح الحوض (5 دقائق في نهاية الحصة تماماً وجسمه ساخن، أو كبريك فك لظهره أثناء المذاكرة في أيام الراحة).
+    شجعه بقوة على المذاكرة وأكد له أن الـ HIT هو أفضل نظام لطالب الثانوية لأنه لا يستغرق سوى 15 دقيقة فقط في جلستك اليومية ويمنحه طاقة جبارة للتركيز والتحصيل الذهني.
+    اربط له بين الرياضة والتفوق الدراسي وفتح الحوض لتخفيف ضغوط الجلوس الطويل.
+    لا تخترع تمارين بأوزان خارجية لأنه لا يملك أوزاناً.
+    `;
+
+    let chatHistory = [];
+
+    async function callGeminiAPI(prompt, isAnalysis = false) {
+        if (!currentApiKey) {
+            return "يا كريم يا بطل، أنت نسيت تحط مفتاح الذكاء الاصطناعي (API Key). افتح الترس اللي فوق ⚙️ وحط المفتاح عشان أقدر أحلل بياناتك وأرد عليك بالبلدي المفيد.";
+        }
+
+        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${currentApiKey}`;
+
+        let contents = [];
+        if (isAnalysis) {
+             contents = [{ role: "user", parts: [{ text: prompt }] }];
+        } else {
+             chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+             contents = chatHistory;
+        }
+
+        const payload = {
+            contents: contents,
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+        };
+
+        try {
+            const response = await fetch(GEMINI_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+            
+            if (response.ok && result.candidates && result.candidates[0]) {
+                const reply = result.candidates[0].content.parts[0].text;
+                if (!isAnalysis) chatHistory.push({ role: "model", parts: [{ text: reply }] });
+                return reply;
+            } else {
+                console.error("Gemini API Error:", result);
+                if(result.error && result.error.message.includes("API key")) {
+                    return "المفتاح اللي حطيته غلط يا بطل أو منتهي. راجع الإعدادات تاني عشان تظبطها.";
+                }
+                return "معلش يا بطل حصل تهنيج بسيط عندي. جرب تبعت رسالتك تاني.";
+            }
+        } catch (error) {
+            console.error("Fetch Error:", error);
+            return "تأكد من اتصالك بالإنترنت يا وحش، مش قادر أوصل للسيرفر.";
+        }
+    }
+
+    function toggleAIChat() {
+        const modal = document.getElementById('ai-chat-modal');
+        if (modal.classList.contains('hidden')) {
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            document.getElementById('ai-chat-input').focus();
+        } else {
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+    }
+
+    // --- STREAMING_CHUNK: Processing chatbot interactions with full Markdown and emoji parses ---
+    async function sendAIMessage() {
+        const input = document.getElementById('ai-chat-input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const chatBox = document.getElementById('ai-chat-box');
+        
+        chatBox.innerHTML += `
+            <div class="bg-brand text-white p-3.5 rounded-2xl rounded-tr-none self-end max-w-[85%] text-xs shadow-md fade-in font-semibold">
+                ${text}
+            </div>
+        `;
+        input.value = '';
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        const loadingId = 'loading-' + Date.now();
+        chatBox.innerHTML += `
+            <div id="${loadingId}" class="bg-slate-900 border border-slate-800 text-purple-400 p-3.5 rounded-2xl rounded-tr-none self-start max-w-[85%] text-xs flex items-center gap-2.5 fade-in font-bold">
+                <i class="fa-solid fa-dumbbell fa-spin"></i> الكوتش بيحلل زوايا مفاصلك ويراجع أصول الـ HIT...
+            </div>
+        `;
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        const response = await callGeminiAPI(text, false);
+
+        const loadEl = document.getElementById(loadingId);
+        if(loadEl) loadEl.remove();
+        
+        const formattedResponse = response
+            .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-extrabold">$1</strong>')
+            .replace(/\*(.*?)\*/g, '<em class="text-gray-300">$1</em>')
+            .replace(/\n/g, '<br>');
+        
+        chatBox.innerHTML += `
+            <div class="bg-slate-900 border border-purple-500/20 text-gray-300 p-3.5 rounded-2xl rounded-tr-none self-start max-w-[85%] text-xs leading-relaxed shadow-lg fade-in">
+                ${formattedResponse}
+            </div>
+        `;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function closeAnalysisModal() {
+        const modal = document.getElementById('ai-analysis-modal');
+        modal.classList.add('opacity-0');
+        setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    // --- STREAMING_CHUNK: Session tracking stats compiler and performance analytic transmitter ---
+    async function analyzeSessionAI() {
+        if (!currentApiKey) {
+            showNotification('يرجى إضافة مفتاح (API Key) من إعدادات الترس بالأعلى أولاً يا بطل!', 'danger');
+            toggleSettingsModal();
+            return;
+        }
+
+        const day = planData[currentDayId];
+        if (day.isRestDay) {
+            showNotification('النهارده يوم استشفاء وتفريغ ذهني للمذاكرة! روح ذاكر ربنا يوفقك وسيب العضلات ترتاح.', 'success');
+            return;
+        }
+
+        autoSaveProgress(); // Sync latest updates
+
+        let sessionData = `يوم التمرين: ${day.name} (${day.badge}). نظام الـ HIT المفعل: مجموعة واحدة فعالة للفشل التقني (Pure HIT).\n`;
+        let hasData = false;
+
+        day.exercises.forEach(ex => {
+            const reps = document.getElementById(`${ex.id}_reps`).value;
+            const notes = document.getElementById(`${ex.id}_notes`).value;
+            const rpe = document.getElementById(`${ex.id}_rpe`).value;
+            if (reps || notes) {
+                hasData = true;
+                sessionData += `- التمرين: ${ex.name} | العدات: (${reps || 'لم يحدد بعد'}) | مقياس الجهد RPE المختار: (${rpe}/10) | ملاحظاتي: (${notes || 'لا يوجد'}).\n`;
+            }
+        });
+
+        if (!hasData) {
+            showNotification('يا بطل! أدخل عدد عداتك وملاحظاتك في جدول اليوم عشان الكوتش يقدر يحلل ويقّيم.', 'danger');
+            return;
+        }
+
+        const prompt = `أنا كريم، وزني 100 كجم وأدرس بالثانوية العامة. إليك أدائي الرياضي اليوم في تمرين المقاومة المطور (الذي يتضمن الآن السمانة الفردية والبطن النشطة):
+        ${sessionData}
+        بناءً على مبادئ الـ HIT ومبدأ الفشل التقني (RPE 9.5) لحماية مفاصل 100 كجم وتأمين العمود الفقري أثناء المذاكرة، ووفقاً للترتيب الزمني المعتمد للخطوات اليومية، قيّم أدائي علمياً بدقة وقدم نصيحة مخصصة للثانوية العامة وكيف يساعدني دمج السمانة والبلانك الروسي في تحقيق مظهر متكامل وصحة حديدية. قيمني صراحة بحماس كأعظم كوتش من 10!`;
+
+        const modal = document.getElementById('ai-analysis-modal');
+        const contentBox = document.getElementById('ai-analysis-content');
+        contentBox.innerHTML = '<div class="text-center py-8"><p class="text-gray-300 text-xs mb-3 font-bold">جاري مراجعة زوايا مفاصلك واستخلاص النتائج والتقييم من 10 يا بطل...</p> <i class="fa-solid fa-spinner fa-spin text-purple-500 text-3xl"></i></div>';
+        
+        modal.classList.remove('hidden');
+        setTimeout(() => modal.classList.remove('opacity-0'), 10);
+
+        const response = await callGeminiAPI(prompt, true);
+        
+        contentBox.innerHTML = response
+            .replace(/\*\*(.*?)\*\*/g, '<strong class="text-purple-400 font-extrabold">$1</strong>')
+            .replace(/\n/g, '<br>');
+    }
+
+    // Start App on fully window load
+    window.onload = initApp;
+</script>
+</body>
+</html>
